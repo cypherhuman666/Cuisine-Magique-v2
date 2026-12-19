@@ -4,15 +4,22 @@
   "description": "Cuisine Magique, tranche 1 : application web installable (inventaire, recettes versionnées, cuisine guidée), locale et hors ligne.",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.5" },
+  "engines": {
+    "node": ">=22.5"
+  },
   "scripts": {
     "vendor": "node scripts/vendor.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node --test tests/rules.test.mjs tests/flow.test.mjs",
     "test:e2e": "node tests/e2e/smoke.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:build": "npm run android:sync && cd android && ./gradlew --no-daemon assembleDebug bundleDebug"
   },
   "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
     "sql.js": "^1.12.0"
   },
   "devDependencies": {
